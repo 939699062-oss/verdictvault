@@ -1,0 +1,12 @@
+PASS test_adjudicate_and_accept_reputation
+PASS test_appeal_flow_reverses_and_credits_once
+PASS test_award_band_disagreement_rejected
+PASS test_consensus_disagreement_rejected
+PASS test_create_and_views
+PASS test_create_validation
+PASS test_defense_role_enforcement
+PASS test_inconclusive_no_reputation_no_appeal
+PASS test_off_list_winner_and_bad_ranges_rejected
+PASS test_unknown_case_guards
+
+10 passed, 0 failed
