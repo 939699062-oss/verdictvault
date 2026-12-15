@@ -86,7 +86,7 @@ def test_create_and_views():
                         RESPONDENT, URLS)
     assert cid == 0 and c.get_case_count() == 1
     got = c.get_case(0)
-    assert got["status"] == "open" and got["claimant"] == CLAIMANT
+    assert got["status"] == "open" and got["claimant"] == CLAIMANT.lower()
     assert got["respondent"] == RESPONDENT
     assert c.list_cases() == {"0": "open/-"}
     assert c.get_stats() == {"total_cases": 1, "final_cases": 0}
@@ -200,6 +200,26 @@ def test_unknown_case_guards():
     expect_raises(lambda: c.get_case(7), "does not exist")
     expect_raises(lambda: c.adjudicate(7), "does not exist")
     expect_raises(lambda: c.appeal(7, "x", ""), "does not exist")
+
+
+
+def test_mixed_case_respondent_reputation_not_split():
+    """Reviewer regression: mixed-case respondent wins; lowercase query
+    must see the win (one canonical lowercase identity)."""
+    c = fresh()
+    mixed = "0xAbCdEf0123456789AbCdEf0123456789AbCdEf01"
+    c.create_case("t", "claim", mixed, URLS)
+    assert c.get_case(0)["respondent"] == mixed.lower()
+    gl.message.sender_address = mixed.lower()  # auth: any spelling
+    assert c.submit_defense(0, "defense", "") == "defended"
+    gl.nondet.prompt_results = [verdict("respondent", 90, 0)] * 2
+    assert c.adjudicate(0) == "respondent"
+    gl.message.sender_address = mixed  # accept, mixed spelling
+    assert c.accept_verdict(0) == "final"
+    for spelling in (mixed, mixed.lower(), mixed.upper().replace("0X", "0x")):
+        rep = c.get_reputation(spelling)
+        assert rep["wins"] == 1 and rep["losses"] == 0, (spelling, rep)
+    assert c.get_reputation(CLAIMANT.lower())["losses"] == 1
 
 
 if __name__ == "__main__":

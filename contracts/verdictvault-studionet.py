@@ -127,8 +127,15 @@ class VerdictVault(gl.Contract):
 
     # ---------- helpers ----------
 
+    @staticmethod
+    def _norm(address: str) -> str:
+        """Canonical address identity: stripped, lowercase. Every party
+        identity, authorization check, and reputation key goes through
+        this, so mixed-case and lowercase spellings are one address."""
+        return str(address).strip().lower()
+
     def _sender(self) -> str:
-        return str(gl.message.sender_address)
+        return self._norm(str(gl.message.sender_address))
 
     def _require_case(self, case_id: u256):
         if case_id not in self.case_title:
@@ -137,8 +144,8 @@ class VerdictVault(gl.Contract):
     def _credit_reputation(self, case_id: u256):
         """Credit wins/losses exactly once, when a case becomes final."""
         winner = self.case_winner[case_id]
-        claimant = self.case_claimant[case_id]
-        respondent = self.case_respondent[case_id]
+        claimant = self._norm(self.case_claimant[case_id])
+        respondent = self._norm(self.case_respondent[case_id])
         if winner == "claimant":
             self.rep_wins[claimant] = self.rep_wins.get(claimant, u256(0)) + 1
             self.rep_losses[respondent] = self.rep_losses.get(respondent, u256(0)) + 1
@@ -146,7 +153,7 @@ class VerdictVault(gl.Contract):
             self.rep_wins[respondent] = self.rep_wins.get(respondent, u256(0)) + 1
             self.rep_losses[claimant] = self.rep_losses.get(claimant, u256(0)) + 1
         # inconclusive: no win/loss credited to either side
-        appealed_by = self.case_appealed_by[case_id]
+        appealed_by = self._norm(self.case_appealed_by[case_id])
         if appealed_by and (
             (appealed_by == claimant and winner == "claimant")
             or (appealed_by == respondent and winner == "respondent")
@@ -170,7 +177,8 @@ class VerdictVault(gl.Contract):
         if len(respondent) < 10 or len(respondent) > 64:
             raise Exception("respondent must be an address-like string")
         claimant = self._sender()
-        if respondent.lower() == claimant.lower():
+        respondent = self._norm(respondent)
+        if respondent == claimant:
             raise Exception("claimant and respondent must differ")
         urls = _clean_urls(evidence_urls)
         if len(urls) == 0:
@@ -425,6 +433,7 @@ class VerdictVault(gl.Contract):
 
     @gl.public.view
     def get_reputation(self, address: str) -> dict:
+        address = self._norm(address)
         return {
             "wins": self.rep_wins.get(address, u256(0)),
             "losses": self.rep_losses.get(address, u256(0)),

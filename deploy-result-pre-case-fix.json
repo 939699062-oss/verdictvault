@@ -1,0 +1,46 @@
+{
+  "network": "studionet",
+  "chain_id": 61999,
+  "wallet": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+  "schema_checked_at": "2026-12-13T21:11:58.517Z",
+  "deploy_tx_hash": "0x2eda6dab02df67b86ab1585a19f22fce4f6194e9fc9a525eda016e0983c2d92d",
+  "contract_address": "0xe5Cc546753FE1AfA2eA8B5346496D3bfc5474F18",
+  "deploy_success": true,
+  "create_case_tx_hash": "0x150f8e66974b494c3c4bb0afac804f15286a311d37b7c1458ba4dd3e83ce23df",
+  "adjudicate_tx_hash": "0x390a0ad65a321e38b9230e99129fb587a4e4cd911c0e93f9f978fcc0f2ea0be1",
+  "accept_tx_hash": "0x5b126104ba60b958cd181b0e4ffd8ef0223d69558d8c7ddd8478205368870b1f",
+  "live_check": {
+    "case_id": 0,
+    "title": "Is ETH the native token of Ethereum?",
+    "claim": "ETH (ether) is the native cryptocurrency of the Ethereum blockchain, used to pay transaction fees (gas) on the network. The respondent claims ETH is merely an ERC-20 token issued by a company.",
+    "respondent": "0x1111111111111111111111111111111111111111",
+    "evidence": "https://en.wikipedia.org/wiki/Ethereum\nhttps://ethereum.org/en/what-is-ethereum/",
+    "verdict": {
+      "appeal_grounds": "",
+      "appealed_by": "",
+      "award_percent": 100,
+      "claim": "ETH (ether) is the native cryptocurrency of the Ethereum blockchain, used to pay transaction fees (gas) on the network. The respondent claims ETH is merely an ERC-20 token issued by a company.",
+      "claim_evidence": "https://en.wikipedia.org/wiki/Ethereum\nhttps://ethereum.org/en/what-is-ethereum/",
+      "claimant": "0x98D18249C80B2b928C8961C44d315E1470acbeE1",
+      "confidence": 97,
+      "defense": "",
+      "defense_evidence": "",
+      "key_evidence": "Wikipedia: \"Ether (abbreviation: ETH) is the native cryptocurrency of the platform.\" Ethereum.org: Ethereum is \"powered by the cryptocurrency ether (ETH).\"",
+      "reasoning": "The claimant's evidence supports the claim. Wikipedia states that Ether (ETH) is the native cryptocurrency of the Ethereum platform. Ethereum.org describes the network as powered by ether (ETH). The respondent filed no defense and submitted no evidence. Nothing in the record supports the claim that ETH is an ERC-20 token issued by a company.",
+      "respondent": "0x1111111111111111111111111111111111111111",
+      "rounds": 1,
+      "status": "final",
+      "title": "Is ETH the native token of Ethereum?",
+      "winner": "claimant"
+    },
+    "reputation": {
+      "appeals_won": 0,
+      "losses": 0,
+      "wins": 1
+    },
+    "stats": {
+      "final_cases": 1,
+      "total_cases": 1
+    }
+  }
+}

@@ -27,10 +27,10 @@ follow the 7-section Project form verified for PriceCheck.
    **Description:** `The losing party may appeal once with grounds and up to 3 new evidence URLs; final_adjudicate re-runs the court with the first verdict in context. Either party may instead accept the verdict. When a case becomes final, wins/losses/appeals-won are credited exactly once to an on-chain reputation ledger readable via get_reputation.`
 
 ## Section 06 — Verification outcome (233 chars, limit 500) + deployment
-`Deployed on Studionet (61999): 0xe5Cc546753FE1AfA2eA8B5346496D3bfc5474F18. Case #0 adjudicated from 2 evidence sources: winner claimant, confidence 97, award 100%, accepted to final, reputation wins=1. Direct-mode tests 10/10 passed.`
-- **Deployment URL (environment: studio):** `https://explorer-studio.genlayer.com/address/0xe5Cc546753FE1AfA2eA8B5346496D3bfc5474F18`
+`Deployed on Studionet (61999): 0xB8F3cCEfDAa1C5178ED2c7ce4b954e677a6b8935. Case #0 adjudicated from 2 evidence sources: winner claimant, confidence 97, award 100%, accepted to final, reputation wins=1. Direct-mode tests 11/11 passed.`
+- **Deployment URL (environment: studio):** `https://explorer-studio.genlayer.com/address/0xB8F3cCEfDAa1C5178ED2c7ce4b954e677a6b8935`
 - **Contract link (Studio import):**
-  `https://studio.genlayer.com/?import-contract=0xe5Cc546753FE1AfA2eA8B5346496D3bfc5474F18`
+  `https://studio.genlayer.com/?import-contract=0xB8F3cCEfDAa1C5178ED2c7ce4b954e677a6b8935`
 
 ## Section 07 — Project links
 - **Website (required):** GitHub repo URL once pushed (structure is GitHub-ready;
@@ -39,14 +39,14 @@ follow the 7-section Project form verified for PriceCheck.
 - **GitHub:** same repo URL. X/Discord/Telegram optional.
 
 ## Evidence URLs (Intelligent Contracts type, if used instead)
-1. Studio: `https://studio.genlayer.com/?import-contract=0xe5Cc546753FE1AfA2eA8B5346496D3bfc5474F18`
-2. Explorer: `https://explorer-studio.genlayer.com/address/0xe5Cc546753FE1AfA2eA8B5346496D3bfc5474F18`
+1. Studio: `https://studio.genlayer.com/?import-contract=0xB8F3cCEfDAa1C5178ED2c7ce4b954e677a6b8935`
+2. Explorer: `https://explorer-studio.genlayer.com/address/0xB8F3cCEfDAa1C5178ED2c7ce4b954e677a6b8935`
 3. GitHub repo (once pushed)
 
 ## Live evidence (Studionet, chain 61999, only test GEN)
 | Item | Value |
 |---|---|
-| Contract | `0xe5Cc546753FE1AfA2eA8B5346496D3bfc5474F18` |
+| Contract | `0xB8F3cCEfDAa1C5178ED2c7ce4b954e677a6b8935` |
 | Deploy tx | `0x2eda6dab02df67b86ab1585a19f22fce4f6194e9fc9a525eda016e0983c2d92d` |
 | create_case tx | `0x150f8e66974b494c3c4bb0afac804f15286a311d37b7c1458ba4dd3e83ce23df` |
 | adjudicate tx | `0x390a0ad65a321e38b9230e99129fb587a4e4cd911c0e93f9f978fcc0f2ea0be1` |

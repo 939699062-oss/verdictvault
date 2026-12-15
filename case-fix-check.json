@@ -1,0 +1,18 @@
+{
+  "contract": "0xB8F3cCEfDAa1C5178ED2c7ce4b954e677a6b8935",
+  "case_id": 1,
+  "tx": "0xa9c4496559d9ed5742263fa7e0b19930d5b3bd920e078989e7357b274293628a",
+  "respondent_stored": "0xabcdef0123456789abcdef0123456789abcdef01",
+  "claimant_stored": "0x98d18249c80b2b928c8961c44d315e1470acbee1",
+  "rep_mixed": {
+    "appeals_won": 0,
+    "losses": 0,
+    "wins": 0
+  },
+  "rep_lower": {
+    "appeals_won": 0,
+    "losses": 0,
+    "wins": 0
+  },
+  "ok": true
+}
